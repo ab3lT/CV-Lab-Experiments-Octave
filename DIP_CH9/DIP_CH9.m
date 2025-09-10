@@ -1,11 +1,12 @@
 #1 Gaussian Noise
+
 pkg load image;
-img = im2double(imread('img.png'));
+img = im2double(imread('image.png'));
 gauss_img = imnoise(img, 'gaussian', 0, 0.01);
 imshow(gauss_img);
 title('Image with Gaussian Noise');
 
-
+%{
 #Salt & Pepper Noise
 sp_img = imnoise(img, 'salt & pepper', 0.05);
 imshow(sp_img);
@@ -17,7 +18,6 @@ kernel = ones(3,3)/9;
 mean_filtered = imfilter(gauss_img, kernel);
 imshow(mean_filtered);
 title('Mean Filtered Image');
-
 
 
 #Median Filter (Best for Salt & Pepper)
@@ -35,6 +35,7 @@ imshow(median_filtered);
 title('Median Filtered Image');
 
 
+
 #Gaussian Filter
 gaussian_filtered = imgaussfilt(gauss_img, 1);
 imshow(gaussian_filtered);
@@ -46,12 +47,13 @@ wiener_img = wiener2(gauss_img, [5 5]);
 imshow(wiener_img);
 title('Wiener Filtered Image');
 
+%}
 
 PSF = fspecial('motion', 15, 45);
 blurred = imfilter(img, PSF, 'conv', 'circular');
 restored = deconvwnr(blurred, PSF);
-imshow(restored);
-title('Inverse Filtered (Deblurred) Image');
+#imshow(restored);
+#title('Inverse Filtered (Deblurred) Image');
 
 
 #Comparing Results

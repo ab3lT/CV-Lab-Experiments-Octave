@@ -1,6 +1,7 @@
 #Constructing a Gaussian Pyramid
 pkg load image;
-img = im2double(imread('img.png'));
+img = im2double(imread('image.png'));
+%{
 levels = 4;
 g_pyramid = cell(1, levels);
 g_pyramid{1} = img;
@@ -41,7 +42,7 @@ reconstructed = l_pyramid{i} + upsampled;
 end
 imshow(reconstructed);
 title('Reconstructed Image from Laplacian Pyramid');
-
+%}
 #Decomposition using DWT
 pkg load wavelet;
 [LL, LH, HL, HH] = dwt2(img, 'haar');

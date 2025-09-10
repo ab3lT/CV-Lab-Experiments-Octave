@@ -1,14 +1,14 @@
 ## Canny Edge Detector
 pkg load image;
-img = im2double(imread('img.png'));
+img = im2double(imread('image.png'));
 
 if ndims(img) == 3
     img = rgb2gray(img);   % convert RGB → grayscale
 end
 
 edges = edge(img, 'canny');
-imshow(edges);
-title('Canny Edge Detection');
+#imshow(edges);
+#title('Canny Edge Detection');
 
 
 ## Harris Corner Detector
